@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INM320 CSS Framework</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Mulish (the typeface used in the Figma design) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom styles (external) -->
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- ===================== Mobile top bar (below lg) -->
+    <header class="navbar bg-white border-bottom d-lg-none sticky-top px-3">
+        <button class="navbar-toggler border-0 p-0 fs-4" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <span class="navbar-brand fw-bold h5 mb-0">Overview</span>
+        <img src="assets/avatar.png" alt="Jones Ferdinand" class="avatar rounded-circle">
+    </header>
+
+    <div class="d-flex min-vh-100">
+        <!-- ===================== Sidebar (offcanvas on mobile, rail on desktop) -->
+        <aside class="offcanvas-lg offcanvas-start sidebar flex-shrink-0" tabindex="-1" id="sidebar" aria-label="Main navigation">
+            <div class="offcanvas-header d-lg-none">
+                <h2 class="offcanvas-title h5 m-0 text-white">Dashboard Kit</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body flex-column p-0">
+                <div class="d-none d-lg-flex align-items-center gap-2 px-4 py-4">
+                    <span class="brand-logo rounded-circle d-flex align-items-center justify-content-center text-white">
+                        <i class="bi bi-pie-chart-fill" aria-hidden="true"></i>
+                    </span>
+                    <span class="fs-6 fw-bold text-secondary">Dashboard Kit</span>
+                </div>
+
+                <nav class="nav flex-column" aria-label="Primary">
+                    <a href="#" class="nav-link active d-flex align-items-center gap-3 px-4 py-2" aria-current="page"><i class="bi bi-pie-chart-fill" aria-hidden="true"></i> Overview</a>
+                    <a href="#" class="nav-link d-flex align-items-center gap-3 px-4 py-2"><i class="bi bi-card-list" aria-hidden="true"></i> Tickets</a>
+                    <a href="#" class="nav-link d-flex align-items-center gap-3 px-4 py-2"><i class="bi bi-lightbulb" aria-hidden="true"></i> Ideas</a>
+                    <a href="#" class="nav-link d-flex align-items-center gap-3 px-4 py-2"><i class="bi bi-people" aria-hidden="true"></i> Contacts</a>
+                    <a href="#" class="nav-link d-flex align-items-center gap-3 px-4 py-2"><i class="bi bi-person" aria-hidden="true"></i> Agents</a>
+                    <a href="#" class="nav-link d-flex align-items-center gap-3 px-4 py-2"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Articles</a>
+                    <hr class="mx-4 my-3 border-light opacity-25">
+                    <a href="#" class="nav-link d-flex align-items-center gap-3 px-4 py-2"><i class="bi bi-gear" aria-hidden="true"></i> Settings</a>
+                    <a href="#" class="nav-link d-flex align-items-center gap-3 px-4 py-2"><i class="bi bi-person-badge" aria-hidden="true"></i> Subscription</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- ===================== Main -->
+        <main class="flex-grow-1 min-w-0 d-flex flex-column">
+            <!-- Desktop top bar (lg and up) -->
+            <header class="d-none d-lg-flex align-items-center justify-content-between px-4 py-3 border-bottom bg-white">
+                <h1 class="h4 fw-bold m-0">Overview</h1>
+                <div class="d-flex align-items-center gap-4">
+                    <button type="button" class="btn btn-link p-0 border-0 text-secondary fs-5 lh-1" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+
+                    <!-- Notifications dropdown -->
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-link p-0 border-0 text-secondary fs-5 lh-1 position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+                            <i class="bi bi-bell" aria-hidden="true"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-2 border-white rounded-circle"><span class="visually-hidden">unread notifications</span></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-header">Notifications</span></li>
+                            <li><a class="dropdown-item" href="#">New ticket assigned to you</a></li>
+                            <li><a class="dropdown-item" href="#">Customer replied to #4238</a></li>
+                            <li><a class="dropdown-item" href="#">SLA breach warning</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="vr"></div>
+
+                    <!-- User dropdown -->
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-link text-reset text-decoration-none p-0 border-0 d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="fw-bold small">Jones Ferdinand</span>
+                            <img src="assets/avatar.png" alt="Jones Ferdinand" class="avatar rounded-circle">
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Log out</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-3 p-lg-4">
+                <!-- Stat cards -->
+                <section aria-label="Ticket summary">
+                    <div class="row g-3 g-lg-4">
+                        <div class="col-6 col-lg-3">
+                            <article class="card stat-card h-100">
+                                <div class="card-body text-center py-4">
+                                    <p class="fw-semibold text-secondary mb-0 stat-label">Unresolved</p>
+                                    <p class="fs-2 fw-bold mt-1 mb-0 stat-value">60</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <article class="card stat-card h-100">
+                                <div class="card-body text-center py-4">
+                                    <p class="fw-semibold text-secondary mb-0 stat-label">Overdue</p>
+                                    <p class="fs-2 fw-bold mt-1 mb-0 stat-value">16</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <article class="card stat-card h-100">
+                                <div class="card-body text-center py-4">
+                                    <p class="fw-semibold text-secondary mb-0 stat-label">Open</p>
+                                    <p class="fs-2 fw-bold mt-1 mb-0 stat-value">43</p>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <article class="card stat-card h-100">
+                                <div class="card-body text-center py-4">
+                                    <p class="fw-semibold text-secondary mb-0 stat-label">On hold</p>
+                                    <p class="fs-2 fw-bold mt-1 mb-0 stat-value">64</p>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Today's trends -->
+                <section class="card mt-3 mt-lg-4" aria-labelledby="trends-title">
+                    <div class="row g-0">
+                        <!-- Chart -->
+                        <div class="col-12 col-lg-8 p-3 p-lg-4">
+                            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                                <div>
+                                    <h2 class="fs-5 fw-bold m-0" id="trends-title">Today's trends</h2>
+                                    <p class="small text-secondary mt-1 mb-0">as of 25 May 2019, 09:41 PM</p>
+                                </div>
+                                <div class="d-flex align-items-center gap-4">
+                                    <span class="d-flex align-items-center gap-2 small fw-semibold text-secondary"><span class="dot dot-today rounded-circle"></span>Today</span>
+                                    <span class="d-flex align-items-center gap-2 small fw-semibold text-secondary"><span class="dot dot-yesterday rounded-circle"></span>Yesterday</span>
+                                </div>
+                            </div>
+
+                            <!-- Line chart -->
+                            <svg viewBox="0 0 510 300" class="w-100 mt-3" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Line chart comparing today's ticket trend against yesterday, peaking at 38">
+                                <!-- Horizontal gridlines -->
+                                <g stroke="#F0F1F7" stroke-width="1">
+                                    <line x1="30" y1="40" x2="470" y2="40"/>
+                                    <line x1="30" y1="77" x2="470" y2="77"/>
+                                    <line x1="30" y1="113" x2="470" y2="113"/>
+                                    <line x1="30" y1="150" x2="470" y2="150"/>
+                                    <line x1="30" y1="187" x2="470" y2="187"/>
+                                    <line x1="30" y1="223" x2="470" y2="223"/>
+                                    <line x1="30" y1="260" x2="470" y2="260"/>
+                                </g>
+
+                                <!-- Today: filled area under the line -->
+                                <path d="M30,150 C50,150 50,161 70,161 C90,161 90,157 110,157 C130,157 130,113 150,113 C170,113 170,84 190,84 C210,84 210,139 230,139 C250,139 250,194 270,194 C290,194 290,120 310,120 C330,120 330,95 350,95 C370,95 370,113 390,113 C410,113 410,124 430,124 C450,124 450,124 470,124 L470,260 L30,260 Z" fill="#3751FF" fill-opacity="0.06"/>
+
+                                <!-- Yesterday line -->
+                                <path d="M30,135 C50,135 50,124 70,124 C90,124 90,120 110,120 C130,120 130,139 150,139 C170,139 170,157 190,157 C210,157 210,165 230,165 C250,165 250,168 270,168 C290,168 290,150 310,150 C330,150 330,113 350,113 C370,113 370,132 390,132 C410,132 410,150 430,150 C450,150 450,161 470,161" fill="none" stroke="#DFE0EB" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Today line -->
+                                <path d="M30,150 C50,150 50,161 70,161 C90,161 90,157 110,157 C130,157 130,113 150,113 C170,113 170,84 190,84 C210,84 210,139 230,139 C250,139 250,194 270,194 C290,194 290,120 310,120 C330,120 330,95 350,95 C370,95 370,113 390,113 C410,113 410,124 430,124 C450,124 450,124 470,124" fill="none" stroke="#3751FF" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Tooltip marker and value -->
+                                <line x1="310" y1="40" x2="310" y2="260" stroke="#DFE0EB" stroke-width="1"/>
+                                <circle cx="310" cy="120" r="5.5" fill="#fff" stroke="#3751FF" stroke-width="3"/>
+                                <rect x="292" y="92" width="36" height="21" rx="5" fill="#fff" stroke="#DFE0EB"/>
+                                <text x="310" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#252733">38</text>
+
+                                <!-- Y-axis labels -->
+                                <g font-size="11" fill="#9FA2B4" text-anchor="start">
+                                    <text x="480" y="44">60</text>
+                                    <text x="480" y="81">50</text>
+                                    <text x="480" y="117">40</text>
+                                    <text x="480" y="154">30</text>
+                                    <text x="480" y="191">20</text>
+                                    <text x="480" y="227">10</text>
+                                    <text x="480" y="263">0</text>
+                                </g>
+
+                                <!-- X-axis labels -->
+                                <g font-size="11" fill="#9FA2B4" text-anchor="middle">
+                                    <text x="30" y="282">0</text>
+                                    <text x="50" y="282">1</text>
+                                    <text x="70" y="282">2</text>
+                                    <text x="90" y="282">3</text>
+                                    <text x="110" y="282">4</text>
+                                    <text x="130" y="282">5</text>
+                                    <text x="150" y="282">6</text>
+                                    <text x="170" y="282">7</text>
+                                    <text x="190" y="282">8</text>
+                                    <text x="210" y="282">9</text>
+                                    <text x="230" y="282">10</text>
+                                    <text x="250" y="282">11</text>
+                                    <text x="270" y="282">12</text>
+                                    <text x="290" y="282">13</text>
+                                    <text x="310" y="282">14</text>
+                                    <text x="330" y="282">15</text>
+                                    <text x="350" y="282">16</text>
+                                    <text x="370" y="282">17</text>
+                                    <text x="390" y="282">18</text>
+                                    <text x="410" y="282">19</text>
+                                    <text x="430" y="282">20</text>
+                                    <text x="450" y="282">21</text>
+                                    <text x="470" y="282">22</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Right stat column -->
+                        <div class="col-12 col-lg-4 trends-stats d-flex flex-column">
+                            <div class="flex-fill d-flex flex-column justify-content-center text-center border-bottom px-3 py-3">
+                                <p class="small fw-semibold text-secondary mb-0">Resolved</p>
+                                <p class="fs-4 fw-bold mt-1 mb-0">449</p>
+                            </div>
+                            <div class="flex-fill d-flex flex-column justify-content-center text-center border-bottom px-3 py-3">
+                                <p class="small fw-semibold text-secondary mb-0">Received</p>
+                                <p class="fs-4 fw-bold mt-1 mb-0">426</p>
+                            </div>
+                            <div class="flex-fill d-flex flex-column justify-content-center text-center border-bottom px-3 py-3">
+                                <p class="small fw-semibold text-secondary mb-0">Average first response time</p>
+                                <p class="fs-4 fw-bold mt-1 mb-0">33m</p>
+                            </div>
+                            <div class="flex-fill d-flex flex-column justify-content-center text-center border-bottom px-3 py-3">
+                                <p class="small fw-semibold text-secondary mb-0">Average response time</p>
+                                <p class="fs-4 fw-bold mt-1 mb-0">3h 8m</p>
+                            </div>
+                            <div class="flex-fill d-flex flex-column justify-content-center text-center px-3 py-3">
+                                <p class="small fw-semibold text-secondary mb-0">Resolution within SLA</p>
+                                <p class="fs-4 fw-bold mt-1 mb-0">94%</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom row -->
+                <div class="row g-3 g-lg-4 mt-0 mt-lg-1">
+                    <!-- Unresolved tickets -->
+                    <div class="col-12 col-lg-6">
+                        <section class="card h-100" aria-labelledby="tickets-title">
+                            <div class="card-body p-0">
+                                <div class="d-flex align-items-start justify-content-between px-4 pt-4 pb-3">
+                                    <div>
+                                        <h2 class="fs-5 fw-bold m-0" id="tickets-title">Unresolved tickets</h2>
+                                        <p class="small mt-1 mb-0"><span class="text-secondary">Group:</span> <span class="text-primary fw-bold">Support</span></p>
+                                    </div>
+                                    <a href="#" class="text-primary text-decoration-none fw-bold small">View details</a>
+                                </div>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                                        <span class="fw-semibold">Waiting on Feature Request</span>
+                                        <span class="fw-semibold text-secondary">4238</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                                        <span class="fw-semibold">Awaiting Customer Response</span>
+                                        <span class="fw-semibold text-secondary">1005</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                                        <span class="fw-semibold">Awaiting Developer Fix</span>
+                                        <span class="fw-semibold text-secondary">914</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                                        <span class="fw-semibold">Pending</span>
+                                        <span class="fw-semibold text-secondary">281</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Tasks -->
+                    <div class="col-12 col-lg-6">
+                        <section class="card h-100" aria-labelledby="tasks-title">
+                            <div class="card-body p-0">
+                                <div class="d-flex align-items-start justify-content-between px-4 pt-4 pb-2">
+                                    <div>
+                                        <h2 class="fs-5 fw-bold m-0" id="tasks-title">Tasks</h2>
+                                        <p class="small text-secondary mt-1 mb-0">Today</p>
+                                    </div>
+                                    <a href="#" class="text-primary text-decoration-none fw-bold small">View all</a>
+                                </div>
+                                <ul class="list-group list-group-flush" id="task-list">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                                        <label for="new-task" class="text-secondary mb-0">Create new task</label>
+                                        <button id="new-task" type="button" class="btn btn-sm border d-flex align-items-center justify-content-center text-secondary" data-bs-toggle="modal" data-bs-target="#newTaskModal" aria-label="Add task"><i class="bi bi-plus" aria-hidden="true"></i></button>
+                                    </li>
+                                    <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3">
+                                        <input class="form-check-input rounded-circle task-check flex-shrink-0 m-0" type="checkbox" id="task-1">
+                                        <label for="task-1" class="fw-semibold flex-grow-1 mb-0">Finish ticket update</label>
+                                        <span class="badge badge-urgent rounded text-uppercase">Urgent</span>
+                                    </li>
+                                    <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3">
+                                        <input class="form-check-input rounded-circle task-check flex-shrink-0 m-0" type="checkbox" id="task-2">
+                                        <label for="task-2" class="fw-semibold flex-grow-1 mb-0">Create new ticket example</label>
+                                        <span class="badge badge-new rounded text-uppercase">New</span>
+                                    </li>
+                                    <li class="list-group-item d-flex align-items-center gap-3 px-4 py-3">
+                                        <input class="form-check-input rounded-circle task-check flex-shrink-0 m-0" type="checkbox" id="task-3" checked>
+                                        <label for="task-3" class="fw-semibold flex-grow-1 mb-0">Update ticket report</label>
+                                        <span class="badge badge-default rounded text-uppercase">Default</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================== New Task modal (Bootstrap modal + form) -->
+    <div class="modal fade" id="newTaskModal" tabindex="-1" aria-labelledby="newTaskModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="newTaskModalLabel">Create new task</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="new-task-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="task-name" class="form-label fw-semibold">Task name</label>
+                            <input type="text" class="form-control" id="task-name" placeholder="e.g. Follow up with customer" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="task-priority" class="form-label fw-semibold">Priority</label>
+                            <select class="form-select" id="task-priority">
+                                <option value="urgent">Urgent</option>
+                                <option value="new">New</option>
+                                <option value="default" selected>Default</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="task-due" class="form-label fw-semibold">Due date</label>
+                            <input type="date" class="form-control" id="task-due">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Custom scripts (external) -->
+    <script src="assets/script.js"></script>
+</body>
+</html>

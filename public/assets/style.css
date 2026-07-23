@@ -1,0 +1,187 @@
+/* =====================================================================
+   INM320 — Dashboard Kit "Overview"
+   Layout & responsiveness are built entirely with Bootstrap utilities,
+   grid breakpoints and components (mobile-first). This stylesheet only:
+     1. Re-themes Bootstrap's own CSS variables to the Figma palette, so the
+        native Bootstrap classes (text-primary, border, card, list-group,
+        badge, form-check…) render the correct colours.
+     2. Adds the handful of pixel-exact things Bootstrap can't express: the
+        dark sidebar, brand/avatar sizing, exact badge/legend hues and the
+        responsive divider between the chart and its stats column.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Re-theme Bootstrap to the Figma palette
+   --------------------------------------------------------------------- */
+:root {
+    --bs-body-bg: #F7F8FC;
+    --bs-body-color: #252733;
+    --bs-body-font-family: 'Mulish', system-ui, -apple-system, sans-serif;
+    --bs-border-color: #DFE0EB;
+    --bs-border-color-translucent: #DFE0EB; /* used by .card borders */
+    --bs-border-radius: .5rem;
+
+    --bs-primary: #3751FF;
+    --bs-primary-rgb: 55, 81, 255;
+    --bs-link-color-rgb: 55, 81, 255;
+    --bs-link-hover-color-rgb: 44, 65, 204;
+
+    --bs-secondary-color: #9FA2B4; /* muted label grey */
+    --bs-secondary-rgb: 159, 162, 180;
+}
+
+/* Lighter Figma row divider (Bootstrap re-declares this on .list-group). */
+.list-group {
+    --bs-list-group-border-color: #F0F1F7;
+}
+
+/* Primary button (New Task modal): Bootstrap compiles .btn-primary colours to
+   literals, so retarget its local custom properties to the Figma primary. */
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #2C41CC;
+    --bs-btn-hover-border-color: #2C41CC;
+    --bs-btn-active-bg: #2C41CC;
+    --bs-btn-active-border-color: #2C41CC;
+}
+
+/* ---------------------------------------------------------------------
+   Task checkboxes (real Bootstrap form controls)
+   --------------------------------------------------------------------- */
+/* Tint the checked box to the Figma primary. */
+.form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+/* Bootstrap ships no checkbox-size utility. */
+.task-check {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Allow the flex main column to shrink (Bootstrap has no min-width-0 utility). */
+.min-w-0 {
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Sidebar (dark theme)
+   Offcanvas on mobile, a fixed 240px rail on desktop. Bootstrap forces the
+   offcanvas transparent at >=lg, so the dark fill is re-applied here.
+   --------------------------------------------------------------------- */
+.sidebar {
+    --bs-offcanvas-width: 260px;
+    background: #363740 !important;
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        width: 240px;
+    }
+}
+
+.sidebar .nav-link {
+    color: #A4A6B3;
+    font-weight: 600;
+    border-left: 3px solid transparent;
+}
+
+.sidebar .nav-link:hover {
+    color: #DDE2FF;
+    background: rgba(255, 255, 255, .03);
+}
+
+.sidebar .nav-link.active {
+    color: #fff;
+    background: #3E4049;
+    border-left-color: #DDE2FF;
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+}
+
+/* ---------------------------------------------------------------------
+   Brand mark + avatar
+   --------------------------------------------------------------------- */
+.brand-logo {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #A4A6FF, #3751FF);
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    object-position: center 30%;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--bs-border-color);
+}
+
+/* ---------------------------------------------------------------------
+   Stat cards
+   Turn blue on hover — for example, the state Overdue is shown in on the
+   Figma frame. (Bootstrap has no hover-colour utility.)
+   --------------------------------------------------------------------- */
+.stat-card {
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--bs-primary);
+}
+
+.stat-card:hover .stat-label,
+.stat-card:hover .stat-value {
+    color: var(--bs-primary) !important;
+}
+
+/* ---------------------------------------------------------------------
+   Trends divider
+   Stacked (mobile) -> divider on top; side-by-side (lg+) -> divider on the
+   left. (Bootstrap has no responsive border utilities.)
+   --------------------------------------------------------------------- */
+.trends-stats {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+@media (min-width: 992px) {
+    .trends-stats {
+        border-top: 0;
+        border-left: 1px solid var(--bs-border-color);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   Exact Figma colours Bootstrap does not ship
+   --------------------------------------------------------------------- */
+.badge-urgent {
+    background: #FEC400;
+    color: #fff;
+}
+
+.badge-new {
+    background: #29CC97;
+    color: #fff;
+}
+
+.badge-default {
+    background: #F0F1F7;
+    color: #4B506D;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+}
+
+.dot-today {
+    background: #3751FF;
+}
+
+.dot-yesterday {
+    background: #DFE0EB;
+}
